@@ -1,0 +1,43 @@
+<div id="main">
+  <div class="back">
+    <div id="white_font" [formGroup]="loginForm">
+      <div id="pageLogin">
+        <div class="black" id="log_in">Login</div>
+        <div class="black" id="log_in_next">
+          Please fill in your Email and Password
+        </div>
+      </div>
+      <div class="ip_domain">
+        <input type="email" placeholder="Email*" formControlName="email" />
+        @if (!showeror) {
+        <span>Required fields</span>
+        }
+        <div>
+          <input
+            id="password"
+            type="password"
+            placeholder="Password*"
+            formControlName="password"
+            [type]="flag ? 'text' : 'password'"
+          />
+          <img
+            id="eyeTracking"
+            (click)="toggle()"
+            [src]=" flag ? '../images/visibility.svg': '../images/visibilityFull.svg'"
+          />
+          @if (!showeror) {
+          <span>Required fields</span>
+          }
+        </div>
+        <div class="form_button">
+          <app-button
+            (click)="formValidators()"
+            [buttonType]="'stroked'"
+            [text]="'Login'"
+          >
+          </app-button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

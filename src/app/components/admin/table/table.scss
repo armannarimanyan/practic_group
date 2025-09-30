@@ -1,0 +1,24 @@
+#main {
+  padding: 30px;
+  #accruals {
+    font-size: 35px;
+  }
+  #incExp {
+    display: flex;
+    gap: 40px;
+    padding-top: 40px;
+    font-size: 30px;
+    font-family: "Courier New", Courier, monospace;
+  }
+
+  #search > input {
+    width: 400px;
+    border: 1px solid black;
+    padding: 10px;
+    border-radius: 10px;
+    outline: none;
+  }
+  table {
+    width: 100%;
+  }
+}

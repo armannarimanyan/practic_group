@@ -1,0 +1,24 @@
+<div id="main">
+  <div id="accruals">Accrual</div>
+  <div id="search">
+    <input type="search" placeholder="Search" />
+  </div>
+  <div class="tablediv">
+    <mat-tab-group>
+        <mat-tab label="Income">
+            <table mat-table  class="mat-elevation-z8">
+                @for (item of title; track item) {
+            <ng-container [matColumnDef]="item">
+                <th mat-header-cell *matHeaderCellDef>{{item}}</th>
+                <td mat-cell *matCellDef="let element">{{element[item]}}</td>
+            </ng-container>
+        }
+      <tr mat-header-row *matHeaderRowDef="title"></tr>
+      <tr mat-row *matRowDef="let row; columns: title;"></tr>
+    </table>
+        </mat-tab>
+        <mat-tab label="Expense"> Content 2 </mat-tab>
+    </mat-tab-group>
+
+  </div>
+</div>
