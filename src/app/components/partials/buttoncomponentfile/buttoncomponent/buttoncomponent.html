@@ -1,0 +1,15 @@
+@switch (buttontype) {
+    @case ('stroked') {
+        <button class="buttonforlogin"
+        [color]="color"
+        [disabled]="disabled" 
+        mat-stroked-button>{{text}}</button>
+    }
+    @case ('basic') {
+        <button
+        [color]="color"
+        [disabled]="disabled" 
+        matButton>{{text}}</button>
+    }
+}
+

@@ -1,0 +1,31 @@
+<div class="main">
+    <div class="back">
+        <div class="inputback">
+            <div class="logindiv">
+                <div>Login</div>
+                <div class="text">Please fill in your Email and password</div>
+            </div>
+            <div class="divinputs" [formGroup]="validatorGroup">
+                <input formControlName="email" type="text" placeholder="Email*">
+                @if (!togglevalidator) {
+                        <span>Required fields!</span>
+                    }
+                <div class="visibilityonoff">
+                    <input
+                     maxlength="16" formControlName="password"
+                     [type]="showpassword ? 'text' : 'password'"
+                     placeholder="Password*"> 
+                     @if (!togglevalidator) {
+                        <span>Required fields!</span>
+                     }
+                    <img class="visicon" (click)="passwordtoggle()" [src]="showpassword ? '../images/vison.png' : '../images/visoff.png'">
+                </div>
+
+                <div class="formbutton">
+                    <app-buttoncomponent [color]="'warn'" [buttontype]="'stroked'" [text]="'Login'" (click)="formValidator()"></app-buttoncomponent>
+                    <div (click)="createpasswordpage()">create password</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

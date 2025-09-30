@@ -1,0 +1,17 @@
+body{
+    margin: 0;
+    padding: 0;
+    .mdc-button{
+    color: white !important;
+    background-color:rgb(87, 89, 119);
+}
+}
+
+.back {
+    height: 100vh;
+    width: 100%;
+    overflow-y: auto;
+    background-image: url('../images/loginbackgroundimage.jpg');
+    background-repeat: no-repeat;
+    background-size: cover;
+}

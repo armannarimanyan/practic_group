@@ -1,0 +1,76 @@
+body{
+    margin: 0;
+    padding: 0;
+}
+
+.sidebarform{
+    background-color:rgb(35, 36, 60);
+    width: 150px;
+    height: 100vh;
+    .top{
+        display: flex;
+        align-items: center;
+        img{
+            cursor: pointer;
+            width: 15px;
+            margin-left: 15px;
+            padding-left: 5px;
+            height: 16px;
+            background-color: rgba(0, 0, 0, 0.4);
+            border-radius: 50%;
+            text-align: center;
+        }
+    }
+    #text{
+        font-weight: 700;
+        color: white;
+        padding: 5px;
+        font-size: 20px;
+    }
+    .items{
+        display: flex;
+        gap: 10px;
+        color: white;
+        align-items: center;
+        padding-left: 5px;
+        margin-top: 15px;
+        cursor: pointer;
+    }
+}
+
+.sidebarmin{
+    width: 40px;
+    background-color:rgb(35, 36, 60);
+    height: 100vh;
+    .minitems{
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 10px;
+        padding-top:10px;
+        #mintext{
+        margin-right: 7px;
+        color: white;
+        font-weight: 700;
+        font-size: 20px;
+        padding-left: 3px;
+    }
+    img{
+        width: 30px;
+        height: 16px;
+        background-color: rgba(0, 0, 0, 0.4);
+        border-radius: 50%;
+        cursor: pointer;
+    }
+    }
+    .minimgs{
+        text-align: center;
+       cursor: pointer;
+       .parent{
+        padding: 7px;
+       }
+       .parent:hover{
+        background-color: rgba(255, 255, 255, 0.2);
+       }
+    }
+}

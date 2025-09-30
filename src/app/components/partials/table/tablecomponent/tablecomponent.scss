@@ -1,0 +1,40 @@
+.tablediv{
+    #titleofpage{
+        font-size: 25px;
+    }
+    .mattabs{
+        display: flex;
+        gap: 15px;
+        cursor: pointer;
+        margin-left: 10px;
+        ::ng-deep .mat-mdc-tab {
+            flex-grow: unset !important;
+        }
+    }
+    table{
+        width: 100%;
+        table-layout: fixed;
+        padding: 10px;
+        .custom-header{
+            background-color:rgb(35, 36, 60);
+            color: white;
+        }
+    .mat-mdc-row .mat-mdc-cell {
+        border-bottom: 1px solid transparent;
+        border-top: 1px solid transparent;
+        cursor: pointer;
+    }
+
+    .mat-mdc-row:hover .mat-mdc-cell {
+        border-color: currentColor;
+    }
+    .sticky-header{
+        position: sticky;
+        top: 0;
+        z-index: 10;
+    }
+}
+    #inputdiv{
+        margin: 10px 0px 0px 10px;
+    }
+}

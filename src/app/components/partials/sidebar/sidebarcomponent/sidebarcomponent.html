@@ -1,0 +1,30 @@
+@if (toggle) {
+    <div class="sidebarform">
+        <div class="top">
+            <div id="text">Accounting</div>
+            <img [src]="toggle ? '../images/arrowback.png' : '../images/arrowfroward.ng'" (click)="togglefunction()">
+        </div>
+        @for (item of menuItems; track item.title) {
+            <div class="items">
+                <img [src]="item.imglink">
+                <div (click)="navigatetorouter(item.route)">
+                    <div>{{item.title}}</div>
+                </div>
+            </div>
+        }
+    </div>
+}@else {
+    <div class="sidebarmin">
+        <div class="minitems">
+            <div id="mintext">A</div>
+            <img [src]="toggle ? '../images/arrowback.png' : '../images/arrowfroward.png'" (click)="togglefunction()">
+        </div> 
+        @for (item of menuItems; track item.title) {
+            <div class="minimgs">
+                <div class="parent" >
+                    <img (click)="navigatetorouter(item.route)" [src]="item.imglink" alt="">
+                </div>
+            </div>
+        }
+    </div>
+}
