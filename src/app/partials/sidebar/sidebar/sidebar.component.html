@@ -1,0 +1,29 @@
+
+
+
+
+@if(flag){
+    <div class="sidebar">
+        <div class="sidebar-title">
+            <h2>Accounting</h2>
+            <img (click)="toggle()" [src]=" flag ? '../icons/close.png' : '../icons/open.png' ">
+        </div>
+        @for(item of dataSidebar; track item){
+            <div (click)="clickRouter(item.router)" class="sidebar-form">
+                <img src={{item.icon}}>
+                <div>{{item.titl}}</div>
+            </div>
+        }
+    </div>
+} @else{
+    <div class="sidebar-min">
+        <div class="sidebar-title">
+            <h2>A</h2>
+            <img  (click)="toggle()" [src]=" flag ? '../icons/close.png' : '../icons/open.png' ">
+        </div>
+        @for(item of dataSidebar; track item){
+             <img class="img" (click)="clickRouter(item.router)" src={{item.icon}} >
+        }
+    </div>
+}
+

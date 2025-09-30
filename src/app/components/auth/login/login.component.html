@@ -1,0 +1,34 @@
+
+
+<div class="mainLogin">
+
+    <div class="login">
+        <div class="title"  [formGroup]="loginForm">
+            <div class="logintitl">Login</div>
+            <div class="title-paragraf"> Please fill in your Emall and Password</div>
+            <div class="form">
+                <div class="input-form">
+                    <input  type="email" formControlName="email" placeholder="Emall">
+                    @if(!shoueror){
+                        <span>Required fields</span>
+                    }
+                </div>
+                <div class="input-form password">
+                    <input  [type]=" flag ? 'text' : 'password'" formControlName="password" placeholder="Passvord">
+                    <img (click)="toggl()" [src]=" flag ? '../icons/passvord.on.png' : '../icons/pasvord.off.png' ">
+                    @if(!shoueror){
+                        <span>Required fields</span>
+                    }
+                </div>
+                <div class="form-button">
+                    <app-button (click)="formValidators()"
+                    [buttontType]="'strocked'"
+                    [text]="'Login'"></app-button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
