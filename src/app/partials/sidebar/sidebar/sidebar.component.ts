@@ -43,10 +43,14 @@ export class SidebarComponent {
 
  toggle():void{
    this.flag = !this.flag
- }
+ };
 
   clickRouter(text: string):void {
      this.router.navigate([text])
+  };
+
+  logout():void {
+    this.router.navigate([''])
   }
 
 }

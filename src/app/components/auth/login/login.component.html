@@ -1,29 +1,23 @@
-
-
 <div class="mainLogin">
 
     <div class="login">
-        <div class="title"  [formGroup]="loginForm">
+        <div class="title">
             <div class="logintitl">Login</div>
             <div class="title-paragraf"> Please fill in your Emall and Password</div>
-            <div class="form">
-                <div class="input-form">
-                    <input  type="email" formControlName="email" placeholder="Emall">
-                    @if(!shoueror){
-                        <span>Required fields</span>
-                    }
-                </div>
-                <div class="input-form password">
-                    <input  [type]=" flag ? 'text' : 'password'" formControlName="password" placeholder="Passvord">
-                    <img (click)="toggl()" [src]=" flag ? '../icons/passvord.on.png' : '../icons/pasvord.off.png' ">
-                    @if(!shoueror){
-                        <span>Required fields</span>
-                    }
-                </div>
-                <div class="form-button">
-                    <app-button (click)="formValidators()"
-                    [buttontType]="'strocked'"
-                    [text]="'Login'"></app-button>
+            <div class="form" [formGroup]="form" (ngSubmit)="onSubmit()">
+
+              
+                   <app-input label="Email" type="text" [value]="form.get('email')?.value"
+                    (eventEmitter)="form.get('username')?.setValue($event)">
+                   ></app-input>
+             
+                <app-input label="Password"  type="password" [value]="form.get('password')?.value"
+                    (eventEmitter)="form.get('password')?.setValue($event)">
+                    ></app-input>
+
+                <div class="btn">
+                    <app-button (click)="toggl()" (click)="formValidators()" [size]="'standard'" [color]="'accent'"
+                        [name]="'Login'"></app-button>
                 </div>
             </div>
         </div>
@@ -32,3 +26,19 @@
 </div>
 
 
+<!-- <div class="input-form">
+                    <input  type="email" formControlName="email" placeholder="Emall">
+                    @if(!shoueror){
+                        <span>Required fields</span>
+                    }
+                </div> -->
+
+
+
+<!-- <div class="input-form password">
+                    <input  [type]=" flag ? 'text' : 'password'" formControlName="password" placeholder="Passvord">
+                    <img (click)="toggl()" [src]=" flag ? '../icons/passvord.on.png' : '../icons/pasvord.off.png' ">
+                    @if(!shoueror){
+                        <span>Required fields</span>
+                    }
+                </div> -->

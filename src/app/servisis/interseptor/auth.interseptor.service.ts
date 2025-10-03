@@ -8,12 +8,12 @@ export class AuthInterseptorService {
 
 constructor(){}
 
-public saveToken(tocen:string):void{
+saveToken(tocen:string):void{
      localStorage.setItem('accessTocen',tocen);
    };
 
 
-public getToken(): string {
+getToken(): string {
      return localStorage.getItem('accessTocen') || '';
    };
     

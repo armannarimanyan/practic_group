@@ -1,0 +1,38 @@
+<p>Standart Dialog</p>
+
+
+
+
+
+<ol>
+    <li>
+        <mat-form-field>
+            <mat-label>LastName</mat-label>
+            <input matInput [(ngModel)]="user.lastName" />
+        </mat-form-field>
+
+          <mat-form-field>
+            <mat-label>FrstName</mat-label>
+            <input matInput [(ngModel)]="user.frstName" />
+        </mat-form-field>
+
+         <mat-form-field>
+            <mat-label>Email</mat-label>
+            <input matInput [(ngModel)]="user.email" />
+        </mat-form-field>
+    </li>
+
+    <li>
+        <button mat-raised-button color="primary" (click)="submitUser()">Pick one</button>
+    </li>
+
+    @if (animal) {
+    <li>
+        You chose: <em>{{ animal }}</em>
+    </li>
+    }
+
+    <mat-dialog-actions>
+        <button mat-button (click)="close()">Закрыть</button>
+    </mat-dialog-actions>
+</ol>

@@ -1,16 +1,31 @@
-
-
-
-@switch (buttontType) {
-     @case ('strocked') {
-        <button class="loginButton " 
-        [color]="'warn'"
-        [disabled]="disebld" 
-        mat-stroked-button>{{text}}</button>
-        }
-     @case ('besic') {
-                <button [disabled]="disebld" 
-                [color]="'accent'"
-                mat-button>{{text}}</button>
-     }
-} 
+<div class="parent-class" [ngClass]="customClass">
+  @switch(type) {
+    @case('basic') {
+      <button mat-button [disabled]="disabled ||  loading" [color]="color" (click)="onClick()" [name]="name">
+      <mat-icon matPrefix *ngIf="iconPrefix"  [fontIcon]="iconPrefix"></mat-icon>
+        <ng-container *ngIf="loading; else signInText">
+          <mat-spinner [diameter]="20" color="accent" class="button-spinner"></mat-spinner>
+        </ng-container>
+        <ng-template #signInText>{{ name   }}</ng-template>
+      </button>
+    }
+    @case('stroked') {
+      <button mat-stroked-button [disabled]="disabled || loading" [color]="color" (click)="onClick()" [name]="name">
+      <mat-icon matPrefix *ngIf="iconPrefix" [fontIcon]="iconPrefix"></mat-icon>
+        <ng-container *ngIf="loading; else signInText">
+          <mat-spinner [diameter]="20" color="accent" class="button-spinner"></mat-spinner>
+        </ng-container>
+        <ng-template #signInText>{{ name}}</ng-template>
+      </button>
+    }
+    @default {
+      <button mat-flat-button [disabled]="disabled || loading" [color]="color" (click)="onClick()" [name]="name">
+      <mat-icon matPrefix *ngIf="iconPrefix" mat-fab [fontIcon]="iconPrefix"></mat-icon>
+        <ng-container *ngIf="loading; else signInText">
+          <mat-spinner [diameter]="20" color="accent" class="button-spinner"></mat-spinner>
+        </ng-container>
+        <ng-template #signInText>{{ name }}</ng-template>
+      </button>
+    }
+  }
+</div>
