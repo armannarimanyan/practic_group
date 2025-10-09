@@ -5,18 +5,23 @@
             <div class="logintitl">Login</div>
             <div class="title-paragraf"> Please fill in your Emall and Password</div>
             <div class="form" [formGroup]="form" (ngSubmit)="onSubmit()">
-
-              
-                   <app-input label="Email" type="text" [value]="form.get('email')?.value"
-                    (eventEmitter)="form.get('username')?.setValue($event)">
-                   ></app-input>
+                <app-input  
+                    label="Email" type="text"  [value]="form.get('email')?.value"
+                    (eventEmitter)="form.get('email')?.setValue($event)" formControlName="email">
+                ></app-input>
              
-                <app-input label="Password"  type="password" [value]="form.get('password')?.value"
-                    (eventEmitter)="form.get('password')?.setValue($event)">
+                <div class="imgPassword">
+                    <app-input 
+                       label="password"
+                       [type]=" flag ? 'text' : 'password'" formControlName="password" placeholder="Passvord"
+                       [value]="form.get('password')?.value"
+                       (eventEmitter)="form.get('password')?.setValue($event)"  formControlName="password" > 
                     ></app-input>
+                    <img (click)="toggl()" [src]=" flag ? '../icons/passvord.on.png' : '../icons/pasvord.off.png' ">
+                </div>
 
                 <div class="btn">
-                    <app-button (click)="toggl()" (click)="formValidators()" [size]="'standard'" [color]="'accent'"
+                    <app-button (click)="toggl()"  (click)="formValidators()" [size]="'standard'" [color]="'accent'"
                         [name]="'Login'"></app-button>
                 </div>
             </div>

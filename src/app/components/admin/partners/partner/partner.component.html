@@ -1,1 +1,19 @@
-<p>partner works!</p>
+
+
+
+<div id="partner">
+    <div class="title">Partner</div>
+     
+    <div class="flex">
+        <div class="inputDiv">
+          <input type="text" placeholder="Search">
+        </div>
+        <app-button (click)="openDialog('partner')"
+         [width]="'100px'"
+         [height]="'40px'"
+         [name]="'ADD'"
+        ></app-button>
+    </div>
+    <app-table [setings]="setings"></app-table>
+    
+</div>

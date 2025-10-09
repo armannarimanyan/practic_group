@@ -1,6 +1,9 @@
-/* You can add global styles to this file, and also import other style files */
+
 
 @import url('../public/scss/global.scss');
 
-html, body app-root  { height: 100%;  --mdc-outlined-button-label-text-color: white  }
+html, body app-root  { height: 100%;  --mdc-outlined-button-label-text-color: white;
+   .mat-mdc-form-field-infix
+        {min-height: unset !important; height: 45px !important;}
+    .mat-mdc-floating-label{top:50% !important;}  }
 body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }

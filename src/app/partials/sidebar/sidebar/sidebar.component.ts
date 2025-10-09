@@ -15,24 +15,24 @@ export class SidebarComponent {
   dataSidebar: Array<SidebarItemsInterfeis> = [
     {titl: 'Dashbords',
      icon: '../icons/dashboard.png',
-     router:'/admin/dashbords'
+     router:'admin/dashbords'
     },
     { titl: 'Accruals',
       icon:'../icons/compare.png',
-      router:'/admin/accruals'
+      router:'admin/accruals'
     },
      { titl: 'Streams',
       icon:"../icons/stream.png",
-      router:'/admin/streams'
+      router:'admin/streams'
     },
     { titl: 'Partners',
       icon:"../icons/partners.png",
-      router:'/admin/partners'
+      router:'admin/partners'
     },
     {
       titl:'Employees',
       icon:"../icons/groups.png",
-      router:'/admin/employees'
+      router:'admin/employees'
     }
   ];
 

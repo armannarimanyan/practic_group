@@ -1,12 +1,15 @@
 
 
 .table{
-    width: 97%;
+    width: 98%;
     table-layout: fixed;
     padding: 10px;
+
+    .thbagraund{
+        background-color: rgb(35,36,60) !important;
+        color: white;
+    }
 }
-
-
 .sticky-header{
     position: sticky;
     top:0;

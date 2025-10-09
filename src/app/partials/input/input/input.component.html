@@ -1,26 +1,26 @@
 
-<!-- <div class="inputForm">
-    <mat-form-field>
-        <input>
-    </mat-form-field>
-</div> -->
+
 
 <div class="inputForm">
  <mat-form-field appearance="outline">
-  <mat-label *ngIf="label">{{ label }}</mat-label>
+   <mat-label *ngIf="label">{{ label }}</mat-label>
 
-  <mat-icon matPrefix *ngIf="iconPrefix">{{ iconPrefix }}</mat-icon>
+  <mat-icon matPrefix *ngIf="iconPrefix" [fontIcon]="iconPrefix"></mat-icon>
 
-  <input
+  <input 
     matInput
     [type]="type"
-    [disabled]="disabled"
+    [formControl]="control.control"
     [value]="value"
-    (input)="onInputChange($event)"
+    (input)="onInput($event)"
      />
 
-  <mat-icon matSuffix *ngIf="iconSuffix">{{ iconSuffix }}</mat-icon>
-</mat-form-field>
+  <mat-icon matSuffix *ngIf="iconSuffix" [fontIcon]="iconSuffix"></mat-icon>
+ </mat-form-field>
+
+ <div class="error-text" *ngIf="control.control?.errors as errors">
+      {{ errors | validationError: label }}
+ </div>
 </div>
 
 

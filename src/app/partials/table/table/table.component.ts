@@ -11,14 +11,25 @@ import { MatTableModule } from '@angular/material/table';
 })
 export class TableComponent {
 
-  // @Input() settings!: TableSetingsInterfeis;
-  data: Array<string> = ['test1','test2','test3','test4','test5'];
-  displayedColumns: Array<string> = []
+  
+  displayedColumns: Array<string> = [];
+  @Input () setings!: Array<string>;
 
 
   constructor(private requestServis: RequestService){
    
   }
+
+
+//   export interface AccountingInterface {
+//     invoiceTypeId:number,
+//     transactionType: TransactionType,
+//     partnerId: number,
+//     amount: number,
+//     note: string,
+//     for_date: string
+
+// }
 
   // ngOnInit(): void {
   //   if(!this.settings){

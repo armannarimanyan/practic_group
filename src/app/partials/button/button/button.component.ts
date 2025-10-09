@@ -20,13 +20,19 @@ export class ButtonComponent {
 @Input({transform: booleanAttribute}) loading: boolean = false;
 @Input() name: string = 'BUTTON';
 @Input() customClass!: string;
-@Input() type: 'accent' | 'basic' | 'flat' | 'raised' | 'stroked' = 'flat'
+@Input() type: 'stroked' | 'basic' | 'accent' | 'raised' | 'flat'  = 'basic'
 @Input() iconPrefix: string | null = null;
+@Input() width: string = '';
+@Input() height: string = '';
 @Output() clicked = new EventEmitter<Event>();
 
 
+
+
+
+
+
 onClick() {
-    // console.log('Button clicked, loading:', this.loading);
     if (!this.disabled && !this.loading) {
       this.clicked.emit();
     }

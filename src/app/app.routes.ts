@@ -11,8 +11,8 @@ import { authguardsGuard } from './components/guards/authguards.guard';
 
 
 export const routes: Routes = [
-    {path:'', component:LoginComponent, canActivate:[authguardsGuard]},
-    {path:'admin', component:AdminComponent, canActivate:[authguardsGuard],
+    {path:'', component:LoginComponent, },
+    {path:'admin', component:AdminComponent, 
       children:[
         {path:'dashbords',component:DashbordComponent},
         {path:'streams', component:StreamComponent},

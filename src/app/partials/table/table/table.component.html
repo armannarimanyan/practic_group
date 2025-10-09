@@ -1,15 +1,16 @@
 
 
 <div class="table">
-    <table mat-table [dataSource]="data" class="mat-elevation-z8 table">
-       @for(item of data; track item){
+    
+    <table mat-table [dataSource]="setings" class="mat-elevation-z8 table">
+       @for(item of setings; track item){
           <ng-container [matColumnDef]="item">
-                <th mat-header-cell *matHeaderCellDef>{{item}}</th>
+                <th class="thbagraund" mat-header-cell *matHeaderCellDef>{{item}}</th>
                 <td mat-cell *matCellDef="let row"> {{row[item]}} </td>
             </ng-container>
         }
-        <tr mat-header-row *matHeaderRowDef="data" class="sticky-header"></tr>
-        <tr mat-row *matRowDef="let row; columns: data;"></tr>
+        <tr mat-header-row *matHeaderRowDef="setings" class="sticky-header"></tr>
+        <tr mat-row *matRowDef="let row; columns: setings;"></tr>
     </table>
   </div>
 

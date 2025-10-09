@@ -12,7 +12,7 @@ export function TocenInterseptor(
   
   if(authToken){
       newReq = req.clone({
-      headers: req.headers.append('Authorization', 'Bearer' + authToken),
+      headers: req.headers.append('Authorization', 'Bearer ' + authToken),
     });
   }
 
