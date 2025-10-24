@@ -1,0 +1,75 @@
+
+
+
+<ng-container >
+  <ol [formGroup]="dialogform">
+     <ng-container *ngIf="data.type === 'partnerType'">
+      <li>
+        <mat-form-field appearance="outline">
+          <mat-label>Type</mat-label>
+          <mat-select formControlName="partnerControl">
+            <mat-option value="IE">IE</mat-option>
+            <mat-option value="LLC">LLC</mat-option>
+            <mat-option value="CJSC">CJSC</mat-option>
+            <mat-option value="NaturalPerson">Natural Person</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </li>
+      <div *ngIf="isLegalEntity" class="allinputs">
+        <mat-form-field appearance="outline">
+          <mat-label>Company Name</mat-label>
+          <input matInput formControlName="companyName">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Email</mat-label>
+          <input matInput type="email" formControlName="email">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Bank Card Number</mat-label>
+          <input matInput (input)="onInput($event)" maxlength="16" formControlName="bankCardNum">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>TaxpayerRN</mat-label>
+          <input matInput formControlName="taxpayerRN">
+        </mat-form-field>
+      </div>
+      
+      <div *ngIf="isNaturalPerson" class="allinputs">
+        <mat-form-field appearance="outline">
+          <mat-label>Company Name</mat-label>
+          <input matInput formControlName="companyName">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Email</mat-label>
+          <input matInput formControlName="email">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Bank Card Number</mat-label>
+          <input matInput (input)="onInput($event)" maxlength="16" formControlName="bankCardNum">
+        </mat-form-field>
+      </div>
+
+      <mat-dialog-actions class="cancelbutton">
+        <app-button
+          [width]="'70px'"
+          [color]="'warn'"
+          [type]="'stroked'"
+          [name]="'Close'"
+          (click)="close()">
+        </app-button>
+        <app-button
+          [width]="'70px'"
+          [color]="'warn'"
+          [type]="'stroked'"
+          [name]="'Save'"
+          (click)="save('partnerType')">
+        </app-button>
+      </mat-dialog-actions>
+    </ng-container>
+  </ol>
+</ng-container>

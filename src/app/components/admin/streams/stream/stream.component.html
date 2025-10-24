@@ -1,1 +1,59 @@
-<p>stream works!</p>
+
+
+<div class="stream">
+
+  <div class="title">Stream</div>
+
+    <mat-tab-group mat-stretch-tabs="false" mat-align-tabs="start">
+       <mat-tab label="Income">
+           <div>
+               <div class="srch-form">
+                   <input  type="text" placeholder="Search">
+                   <div class="flexed">
+                <app-button class="buton"
+                  (click)="openDialog('invoice')"
+                  [width]="'100px'"
+                  [height]="'50px'"
+                  [color]="'warn'"
+                  [type]="'stroked'"
+                  [name]="' Add Invoice'">
+                </app-button>
+            </div>
+          </div>
+               <div class="table">
+                   <app-table [settings]="settings"></app-table>
+               </div>
+            </div>
+       </mat-tab>
+       <mat-tab label="Expense">
+         <div class="srch-form">
+                   <input type="text" placeholder="Search">
+           <div class="flex">
+              <app-button
+                  (click)="openDialog('invoiceType')"
+                  [width]="'100px'"
+                  [height]="'50px'"
+                  class="button"
+                  [color]="'warn'"
+                  [type]="'stroked'"
+                  [name]="' Add Invoice Type'">
+              ></app-button>
+              <app-button
+                 (click)="openDialog('invoice')"
+                 [width]="'100px'"
+                 [height]="'50px'"
+                  class="button"
+                  [color]="'warn'"
+                  [type]="'stroked'"
+                  [name]="'Invoice Type'">
+              ></app-button>
+           </div>
+         </div>
+          <div class="table">
+            <app-table ></app-table>
+           </div>
+       </mat-tab> 
+    </mat-tab-group>
+
+</div>
+

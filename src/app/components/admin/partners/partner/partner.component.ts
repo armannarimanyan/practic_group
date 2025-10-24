@@ -1,42 +1,66 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { ButtonComponent } from "../../../../partials/button/button/button.component";
 import { TableComponent } from "../../../../partials/table/table/table.component";
-import { StandartdialogComponent } from '../../../../partials/dialogs/standartdialog/standartdialog/standartdialog.component';
 import { MatDialog } from '@angular/material/dialog';
+import { RequestService } from '../../../../servisis/request.service';
+import { PartnordialogcomponentComponent } from '../../../../partials/dialogs/partnordialogcomponent/partnordialogcomponent.component';
+import { endpointConstants } from '../../../../../Const/endpointConstant';
+import { TableSetingsInterfeis } from '../../../../interfeisis/table-setings.interfeis';
+import { PartnerInterfeise } from '../../../../interfeisis/partnerinterface';
+
 
 @Component({
   selector: 'app-partner',
-  imports: [ButtonComponent, TableComponent],
+  imports: [ButtonComponent, TableComponent,],
   templateUrl: './partner.component.html',
   styleUrl: './partner.component.scss'
 })
-export class PartnerComponent {
-  [x: string]: any;
+export class PartnerComponent implements OnInit  {
 
- setings: Array<string> = ['Nº','Company Name','Email address','TaxpayerRN',
-  'Bank Account Number','Type','Number of Entries','Number of edges','Balance',];
-  selectedAnimal: string | null = null;
+  settings: Array<PartnerInterfeise>=[];
+  displayedColumns: Array<TableSetingsInterfeis> =[
+    {name:'Nº', key:"id"},
+    {name:'Company Name',key:"name"},
+    {name:'Email address', key:"email"},
+    {name:'TaxpayerRN',key:"taxpayerRegistrationNumber"},
+    {name: 'Bank Account Number', key:"bankAccountNumber"},
+    {name:'Type',key:"type"},
+    {name: 'Delete', key: 'delete'},];
+    delete!:string;
+  
+  constructor(private dialog:MatDialog,private requestService:RequestService){
+    this.loadAccountingData()
+  }
 
+  ngOnInit(): void {
+    this.delete = endpointConstants.partners;
+  }
 
-  constructor(private dialog:MatDialog){}
-
-
-
-   openDialog(dialogType: string) {
-        const dialogRef = this.dialog.open(StandartdialogComponent, {
-          width: '400px',
-          data: {dialogType},
-          
+   openDialog(dialogType:string):void{
+     const dialogRef = this.dialog.open(PartnordialogcomponentComponent, {
+        width: '500px',
+        data:{type:dialogType}
         });
-    
-        dialogRef.afterClosed().subscribe(result => {
-          if (result) {
-            this.selectedAnimal = result;
-            console.log('Диалог вернул:', result);
-          } else {
-            console.log('Диалог закрыт без выбора');
-          }
-        });
-      }
+     dialogRef.afterClosed().subscribe(result =>{
 
+     })
+   }
+
+
+  loadAccountingData(){
+      this.requestService.post(`${endpointConstants.partners}/filter?page=1&size=9`,{filter:{},search:{}})
+      .subscribe({
+        next: (response) => {
+          console.log(response);
+          this.settings = response.content;
+          console.log(this.settings)
+
+        },
+        error: (err) => {
+          console.error('error with loading user', err);
+        },
+      });
+    }
+
+  
 }

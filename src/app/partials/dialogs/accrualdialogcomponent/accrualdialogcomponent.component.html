@@ -1,0 +1,117 @@
+
+
+
+
+
+
+<ng-container >
+  <ol [formGroup]="dialogform">
+
+    <!--  INVOICE TYPE -->
+    <ng-container *ngIf="data.type === 'invoiceType'">
+      <li class="invoiceTypeinput">
+        <mat-form-field appearance="outline">
+          <mat-label>Invoice type</mat-label>
+          <input matInput formControlName="invoiceType" />
+        </mat-form-field>
+      </li>
+
+      <div class="cancelbutton">
+        <app-button
+          [width]="'70px'"
+          [color]="'warn'"
+          [type]="'stroked'"
+          [name]="'Close'"
+          (click)="close()">
+        </app-button>
+        <app-button
+          [width]="'70px'"
+          [color]="'warn'"
+          [type]="'stroked'"
+          [name]="'Save'"
+          (click)="save('invoiceType')">
+        </app-button>
+      </div>
+    </ng-container>
+
+    <!--  INVOICE  -->
+    <ng-container *ngIf="data.type === 'invoice'">
+      <div class="invoice-form">
+        <div class="form-row">
+          <li>
+            <mat-form-field appearance="outline">
+              <mat-label>Amount</mat-label>
+              <input matInput  (input)="onInput($event)" formControlName="amount" />
+            </mat-form-field>
+          </li>
+
+          <li>
+            <mat-form-field appearance="outline">
+              <mat-label>Partner Id</mat-label>
+              <mat-select formControlName="partnerId">
+                <mat-option *ngFor="let partner of partners" [value]="partner.id">
+                  {{ partner.name }}
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+          </li>
+        </div>
+
+        <div class="form-row">
+          <li>
+            <mat-form-field appearance="outline">
+              <mat-label>Invoice Type ID</mat-label>
+              <mat-select formControlName="invoiceTypeId">
+                <mat-option *ngFor="let elem of users" [value]="elem.id">
+                  {{ elem.name_am }}
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+          </li>
+
+          <li>
+            <mat-form-field appearance="outline">
+              <mat-label>Date</mat-label>
+              <input matInput formControlName="for_date" [matDatepicker]="picker"/>
+              <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+              <mat-datepicker #picker></mat-datepicker>
+            </mat-form-field>
+          </li>
+        </div>
+
+        <div class="form-row">
+
+
+          <li>
+            <mat-form-field appearance="outline">
+              <mat-label>Note</mat-label>
+              <textarea
+                formControlName="note"
+                matInput
+                rows="2"
+                cdkTextareaAutosize
+                cdkAutosizeMinRows="2"
+                cdkAutosizeMaxRows="4">
+              </textarea>
+            </mat-form-field>
+          </li>
+        </div>
+
+        <mat-dialog-actions class="cancelbutton">
+          <app-button
+            [width]="'70px'"
+            [color]="'warn'"
+            [type]="'stroked'"
+            [name]="'Close'"
+            (click)="close()">
+          </app-button>
+          <app-button
+            [width]="'70px'"
+            [color]="'warn'"
+            [type]="'stroked'"
+            [name]="'Save'"
+            (click)="save('invoice')">
+          </app-button>
+        </mat-dialog-actions>
+      </div>
+    </ng-container>

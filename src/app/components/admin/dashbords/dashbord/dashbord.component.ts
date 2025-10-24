@@ -1,5 +1,4 @@
 import { Component } from '@angular/core';
-import { StandartdialogComponent } from "../../../../partials/dialogs/standartdialog/standartdialog/standartdialog.component";
 import { MatDialog } from '@angular/material/dialog';
 
 @Component({
@@ -14,20 +13,20 @@ selectedAnimal: string | null = null;
 
   constructor(private dialog: MatDialog) {}
 
-    openDialog() {
-    const dialogRef = this.dialog.open(StandartdialogComponent, {
-      width: '400px',
-      data: { message: 'Привет!' }
-    });
+  //   openDialog() {
+  //   const dialogRef = this.dialog.open(, {
+  //     width: '400px',
+      
+  //   });
 
-    dialogRef.afterClosed().subscribe(result => {
-      if (result) {
-        this.selectedAnimal = result;
-        console.log('Диалог вернул:', result);
-      } else {
-        console.log('Диалог закрыт без выбора');
-      }
-    });
-  }
+  //   dialogRef.afterClosed().subscribe(result => {
+  //     if (result) {
+  //       this.selectedAnimal = result;
+  //       console.log('Диалог вернул:', result);
+  //     } else {
+  //       console.log('Диалог закрыт без выбора');
+  //     }
+  //   });
+  // }
 
 }

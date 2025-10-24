@@ -6,7 +6,6 @@ import { ButtonComponent } from "../../../partials/button/button/button.componen
 import { HttpClient } from '@angular/common/http';
 import { RequestService } from '../../../servisis/request.service';
 import { AccessTokenInterfeis } from '../../../interfeisis/accessToken';
-import { AuthInterseptorService } from '../../../servisis/interseptor/auth.interseptor.service';
 import { AuthService } from '../../../servisis/auth.service';
 import { InputComponent } from "../../../partials/input/input/input.component";
 
@@ -25,7 +24,7 @@ export class LoginComponent {
  constructor(private router:Router,
              private request:RequestService,
              private autServis:AuthService,
-             private authInterseptorServis: AuthInterseptorService,
+             private authServis: AuthService,
              private fb: FormBuilder){
                this.form = this.fb.group({
                email: ['', [Validators.required,Validators.email]],
@@ -57,8 +56,9 @@ export class LoginComponent {
     this.shoueror = true;
     this.request.post('auth/login',{...this.form.value}).subscribe({
       next:(respons:AccessTokenInterfeis) => {
-        this.authInterseptorServis.saveToken(respons.accessToken);
         this.router.navigate(['admin/dashbords']);
+        this.authServis.saveToken(respons.accessToken);
+        
       }
     })
   }

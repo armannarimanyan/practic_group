@@ -1,17 +1,28 @@
 
 
 .table{
+
     width: 98%;
     table-layout: fixed;
     padding: 10px;
+    overflow-y: auto;
 
     .thbagraund{
         background-color: rgb(35,36,60) !important;
         color: white;
     }
+    .mdc-data-table__row:nth-child(odd) {
+    background-color:rgb(227, 228, 255)!important;
+    }
+    .mdc-data-table__row:nth-child(even) {
+    background-color: rgb(204, 204, 207)!important;
+    }
+
+
 }
 .sticky-header{
     position: sticky;
     top:0;
     z-index: 10;
 }
+

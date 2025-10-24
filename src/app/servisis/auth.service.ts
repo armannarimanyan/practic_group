@@ -8,8 +8,25 @@ export class AuthService {
 
  
 
-  constructor() { }
+  constructor() {}
 
+
+saveToken(tocen:string):void{
+     localStorage.setItem('accessTocen',tocen);
+   };
+
+
+getToken(): string {
+     return localStorage.getItem('accessTocen') || '';
+   };
+
+
+ removeToken():void{
+        localStorage.removeItem('accessTocen')
+    }
+
+
+  
 
     
 }

@@ -1,13 +1,13 @@
 import { HttpErrorResponse, HttpEvent, HttpEventType, HttpHandlerFn, HttpRequest } from "@angular/common/http";
 import { catchError, Observable, tap, throwError } from "rxjs";
-import { AuthInterseptorService } from "./auth.interseptor.service";
 import { inject } from "@angular/core";
+import { AuthService } from "../auth.service";
 
 export function TocenInterseptor(
   req: HttpRequest<unknown>, next: HttpHandlerFn
 ): Observable<HttpEvent<unknown>> {
 
-  const authToken = inject(AuthInterseptorService).getToken();
+  const authToken = inject(AuthService).getToken();
   let newReq = req;
   
   if(authToken){

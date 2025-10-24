@@ -6,13 +6,12 @@ import { StreamComponent } from './components/admin/streams/stream/stream.compon
 import { PartnerComponent } from './components/admin/partners/partner/partner.component';
 import { EmploeeComponent } from './components/admin/emploees/emploee/emploee.component';
 import { AcrualsComponent } from './components/admin/accruals/acruals/acruals.component';
-import { CreidpasvotdComponent } from './components/auth/creidpasvotd/creidpasvotd.component';
 import { authguardsGuard } from './components/guards/authguards.guard';
 
 
 export const routes: Routes = [
     {path:'', component:LoginComponent, },
-    {path:'admin', component:AdminComponent, 
+    {path:'admin', component:AdminComponent, canActivate:[authguardsGuard],
       children:[
         {path:'dashbords',component:DashbordComponent},
         {path:'streams', component:StreamComponent},
@@ -21,3 +20,7 @@ export const routes: Routes = [
         {path:'accruals', component:AcrualsComponent},
     ]}
 ];
+function CanActivateFn() {
+  throw new Error('Function not implemented.');
+}
+

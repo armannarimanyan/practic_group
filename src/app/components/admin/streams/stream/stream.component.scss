@@ -1,0 +1,33 @@
+
+
+.stream{
+    width: 100%;
+    height: 100vh;
+    .title{
+    font-size: 30px;
+    margin-top: 5px;
+    margin-bottom:10px ;
+    }
+    .srch-form{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin: 20px;
+        height: 50px;
+        input{
+            width: 220px;
+            height: 20px;
+            padding:  8px;
+            border-radius: 5px;
+            border:1px solid;
+            outline: unset;
+        }
+    }
+
+    .flex{
+        display: flex;
+        text-align: right;
+        gap: 10px;
+    }
+   
+}

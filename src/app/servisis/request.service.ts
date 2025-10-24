@@ -15,17 +15,17 @@ export class RequestService {
   }
 
 
- public post(endpoint:string , post: any ): Observable<any>{
+ public post(endpoint: string, post: any): Observable<any>{
    return this.httpClient.post<any>(`${envaiments.apiUarel}${endpoint}`, post)
  }
 
 
- public puth(endpoint:string , id:number, data:any):Observable<any>{
+ public put(endpoint:string , id:number, data:any):Observable<any>{
        return this.httpClient.put<any>(`${envaiments.apiUarel}${endpoint}/${id}`,data,)
  }
 
 
- public dilit(endpoint:string , id:number):Observable<any>{
+ public dilit(endpoint:string,id:number):Observable<any>{
   return this.httpClient.delete(`${envaiments.apiUarel}${endpoint}/${id}`)
  }
 

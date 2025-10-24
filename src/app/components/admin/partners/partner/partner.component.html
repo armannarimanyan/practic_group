@@ -1,6 +1,4 @@
 
-
-
 <div id="partner">
     <div class="title">Partner</div>
      
@@ -8,12 +6,12 @@
         <div class="inputDiv">
           <input type="text" placeholder="Search">
         </div>
-        <app-button (click)="openDialog('partner')"
+        <app-button (click)="openDialog('partnerType')"
          [width]="'100px'"
          [height]="'40px'"
          [name]="'ADD'"
         ></app-button>
     </div>
-    <app-table [setings]="setings"></app-table>
+    <app-table [settings]="settings" [displayedColumns]="displayedColumns" [dilit]="delete"></app-table>
     
 </div>

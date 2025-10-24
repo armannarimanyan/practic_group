@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import {  Router } from '@angular/router';
 import { SidebarItemsInterfeis } from '../../../interfeisis/saidbarItmsInterfeis';
+import { AuthService } from '../../../servisis/auth.service';
 
 @Component({
   selector: 'app-sidebar',
@@ -39,7 +40,7 @@ export class SidebarComponent {
 
 
 
-  constructor(private router:Router){}
+  constructor(private router:Router ,private autServace:AuthService){}
 
  toggle():void{
    this.flag = !this.flag
@@ -50,7 +51,8 @@ export class SidebarComponent {
   };
 
   logout():void {
-    this.router.navigate([''])
+    this.router.navigate(['']);
+    this.autServace.removeToken();
   }
 
 }
