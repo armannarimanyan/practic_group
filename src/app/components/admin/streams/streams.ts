@@ -1,8 +1,12 @@
-import { Component } from '@angular/core';
+
+import { Component, Inject } from '@angular/core';
+
+
 
 @Component({
   selector: 'app-streams',
-  imports: [],
+    imports: [
+    ],
   templateUrl: './streams.html',
   styleUrl: './streams.scss'
 })

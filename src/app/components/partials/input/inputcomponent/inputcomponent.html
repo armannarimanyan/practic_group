@@ -1,0 +1,18 @@
+<div class="inputform">
+  <mat-form-field appearance="outline">
+    <mat-label>{{ label }}</mat-label>
+
+    <mat-icon matPrefix *ngIf="iconPrefix" [fontIcon]="iconPrefix"></mat-icon>
+
+    <input
+      matInput
+      [type]="type"
+      [value]="value"
+      [disabled]="disabled"
+      (input)="onInputChange($event)"
+      (blur)="onTouched()"
+    />
+
+    <mat-icon matSuffix *ngIf="iconSuffix" [fontIcon]="iconSuffix"></mat-icon>
+  </mat-form-field>
+</div>

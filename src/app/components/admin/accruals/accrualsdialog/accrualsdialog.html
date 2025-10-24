@@ -1,0 +1,78 @@
+<ol [formGroup]="dialogform">
+    <li *ngIf="data.type === 'invoiceType'" class="invoiceTypeinput">
+        <mat-form-field appearance="outline">
+            <mat-label>Invoice type</mat-label>
+            <input formControlName="invoiceType" matInput />
+        </mat-form-field>
+        <div class="invoictypeflex">
+            <app-button [width]="'70px'" [color]="'warn'" [buttontype]="'stroked'" [name]="'close'" (click)="close()">
+            </app-button>
+            <app-button [width]="'70px'" [color]="'warn'" [buttontype]="'stroked'" [name]="'Save'"
+                (click)="save('invoiceType')">
+            </app-button>
+        </div>
+    </li>
+
+    <div *ngIf="data.type === 'invoice'" class="invoice-form">
+        <div class="form-row">
+            <li>
+                <mat-form-field appearance="outline">
+                    <mat-label>Amount</mat-label>
+                    <input (input)="onInput($event)" formControlName="amount" matInput type="text" />
+                </mat-form-field>
+            </li>
+
+            <li>
+                <mat-form-field appearance="outline">
+                    <mat-label>Partner Id</mat-label>
+                    <mat-select formControlName="partnerID">
+                        <mat-option *ngFor="let partner of filteredarr" [value]="partner.id">
+                            {{ partner.id}}
+                        </mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </li>
+        </div>
+
+        <div class="form-row">
+            <li>
+                <mat-form-field appearance="outline">
+                    <mat-label>Invoice Type Id</mat-label>
+                    <mat-select formControlName="invoiceTypeId">
+                        <mat-option *ngFor="let arr of filteredarr;" [value]="arr.id">
+                            {{ arr.name_am }}
+                        </mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </li>
+
+            <li>
+                <mat-form-field appearance="outline">
+                    <mat-label>Date</mat-label>
+                    <input formControlName="date" matInput [matDatepicker]="picker" />
+                    <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+                    <mat-datepicker #picker></mat-datepicker>
+                </mat-form-field>
+            </li>
+        </div>
+
+        <div class="form-row">
+            <li>
+                <mat-form-field appearance="outline">
+                    <mat-label>Note</mat-label>
+                    <textarea formControlName="note" matInput rows="2" cdkTextareaAutosize cdkAutosizeMinRows="2"
+                        cdkAutosizeMaxRows="4">
+                    </textarea>
+                </mat-form-field>
+                <mat-dialog-actions class="flexaction">
+                    <app-button [width]="'70px'" [color]="'warn'" [buttontype]="'stroked'" [name]="'close'"
+                        (click)="close()">
+                    </app-button>
+                    <app-button [width]="'70px'" [color]="'warn'" [buttontype]="'stroked'" [name]="'Save'"
+                        (click)="save('invoice')">
+                    </app-button>
+                </mat-dialog-actions>
+            </li>
+        </div>
+    </div>
+</ol>

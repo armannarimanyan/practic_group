@@ -5,7 +5,13 @@ import { Injectable } from "@angular/core";
 })
 export class authservice {
     constructor(){ }
+    saveToken(token: string):void{
+        localStorage.setItem('token',token)
+    }
+    removeToken(){
+        localStorage.removeItem('token')
+    }
     getToken(): string {
-        return localStorage.getItem('accesToken') ||''
+        return localStorage.getItem('token') ||''
     }
 }

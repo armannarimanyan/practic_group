@@ -6,12 +6,13 @@ import { Partners } from './components/admin/partners/partners';
 import { Employees } from './components/admin/employees/employees';
 import { Admin } from './components/admin/admin';
 import { Login } from './components/auth/login/login/login';
+import { authguardconuards } from './guards/authguard.guard';
 
 export const routes: Routes = [
   { path: '', component: Login },
   {
-    path: 'admin',
-    component: Admin,
+    path: 'admin', component: Admin,
+    canActivate: [authguardconuards],
     children: [
       { path: 'dashboard', component: Dashboard },
       { path: 'accruals', component: Accruals },

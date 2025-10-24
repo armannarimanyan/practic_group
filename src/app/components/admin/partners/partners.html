@@ -1,1 +1,12 @@
-<p>partners works!</p>
+<div class="partnercomp">
+    <h1>Partner</h1>
+    <div class="flexed">
+        <div>
+            <input type="text">
+        </div>
+        <app-button id="gap"  [width]="'100px'" [name]="'add'" (click)="openDialog('partnerType')"></app-button>
+    </div>
+    <div>
+        <app-table [delete]="'partners'" id="button" [data]="usersarr" [displayedColumns]="setings"></app-table>
+    </div>
+</div>

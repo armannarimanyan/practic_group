@@ -1,43 +1,54 @@
 <div id="main">
   <div class="back">
-    <div id="white_font" [formGroup]="loginForm">
+    <div id="white_font">
       <div id="pageLogin">
         <div class="black" id="log_in">Login</div>
         <div class="black" id="log_in_next">
           Please fill in your Email and Password
         </div>
       </div>
-      <div class="ip_domain">
-        <input type="email" placeholder="Email*" formControlName="email" />
-        @if (!showeror) {
-        <span>Required fields</span>
-        }
-        <div>
-          <input
-            id="password"
-            type="password"
-            placeholder="Password*"
-            formControlName="password"
-            [type]="flag ? 'text' : 'password'"
-          />
-          <img
-            id="eyeTracking"
-            (click)="toggle()"
-            [src]=" flag ? '../images/visibility.svg': '../images/visibilityFull.svg'"
-          />
-          @if (!showeror) {
-          <span>Required fields</span>
-          }
-        </div>
-        <div class="form_button">
+
+      <div class="ip_domain" [formGroup]="loginForm">
+        <!-- Email Input -->
+        <app-inputcomponent
+          label="Email"
+          type="text"
+          formControlName="email"
+        ></app-inputcomponent>
+        <span class="error" *ngIf="!loginForm.get('email')?.valid && !showeror">
+          Required Email
+        </span>
+
+        <!-- Password Input -->
+        <app-inputcomponent
+          label="Password"
+          [type]="flag ? 'text' : 'password'"
+          formControlName="password"
+        ></app-inputcomponent>
+
+        <img
+          id="eyeTracking"
+          (click)="toggle()"
+          [src]="flag ? '../images/visibilityFull.svg' : '../images/visibility.svg'"
+        />
+
+        <span class="error" *ngIf="!loginForm.get('password')?.valid && !showeror">
+          Required Password
+        </span>
+      </div>
+
+      <div class="form_button">
+        <div class="btn">
           <app-button
-            (click)="formValidators()"
-            [buttonType]="'stroked'"
-            [text]="'Login'"
-          >
-          </app-button>
+            [size]="'standard'"
+            [color]="'accent'"
+            [name]="'login'"
+            (clicked)="formValidators()"
+          ></app-button>
         </div>
       </div>
     </div>
   </div>
 </div>
+
+

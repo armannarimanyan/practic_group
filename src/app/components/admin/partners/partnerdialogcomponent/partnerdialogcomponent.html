@@ -1,0 +1,61 @@
+<ol [formGroup]="dialogform">
+  <div *ngIf="data.type === 'partnerType'" class="partnerTypeclass">
+    <div class="form-group">
+      <mat-form-field class="field" appearance="outline">
+        <mat-label>Type</mat-label>
+        <mat-select class="selectedfield" formControlName="partnerControl">
+          <mat-option value="IE">IE</mat-option>
+          <mat-option value="LLC">LLC</mat-option>
+          <mat-option value="CJSC">CJSC</mat-option>
+          <mat-option value="natPerson">natPerson</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field *ngIf="isLegalEntity" appearance="outline" class="mailfield">
+        <mat-label>Email</mat-label>
+        <input matInput formControlName="email">
+      </mat-form-field>
+
+      <mat-form-field *ngIf="natperson" appearance="outline" class="natpersonfield">
+        <mat-label>Email</mat-label>
+        <input matInput formControlName="email">
+      </mat-form-field>
+    </div>
+
+    <div *ngIf="isLegalEntity" class="allinputs">
+      <mat-form-field class="first-input" appearance="outline">
+        <mat-label>Phyrm Name</mat-label>
+        <input matInput formControlName="nameofPhyrm">
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Taxpayer RN</mat-label>
+        <input (input)="onInput($event)" matInput formControlName="texPayer">
+      </mat-form-field>
+
+      <mat-form-field class="bankcard" appearance="outline">
+        <mat-label>Bank Card Num</mat-label>
+        <input (input)="onInput($event)" maxlength="16" matInput formControlName="bankCardNum">
+      </mat-form-field>
+    </div>
+
+    <div *ngIf="natperson" class="personinputs">
+      <mat-form-field class="first-input" appearance="outline">
+        <mat-label>Phyrm Name</mat-label>
+        <input matInput formControlName="nameofPhyrm">
+      </mat-form-field>
+
+      <mat-form-field class="bankcard" appearance="outline">
+        <mat-label>Bank Card Num</mat-label>
+        <input (input)="onInput($event)" maxlength="16" matInput formControlName="bankCardNum">
+      </mat-form-field>
+    </div>
+
+    <mat-dialog-actions class="flexaction">
+      <app-button  [width]="'70px'" [color]="'warn'" [buttontype]="'stroked'" [name]="'close'" (click)="close()">
+      </app-button>
+      <app-button [width]="'70px'" [color]="'warn'" [buttontype]="'stroked'" [name]="'Save'" (click)="save()">
+      </app-button>
+    </mat-dialog-actions>
+  </div>
+</ol>

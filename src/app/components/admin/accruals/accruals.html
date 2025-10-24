@@ -1,3 +1,43 @@
 <div class="accrual">
-    <app-table></app-table>
+    <div id="titleofpage">Accruals</div>
+    <div class="mattabs">
+    <mat-tab-group [selectedIndex]="activeTabIndex">
+      <mat-tab label="Income">
+        <div class="tablediv">
+          <div class="formbutton">
+            <div id="inputdiv">
+              <input type="text" placeholder="Search">
+            </div>
+            <div class="flexed">
+              <app-button (click)="openDialog('invoice')"
+               class="button" [width]="'100px'" [color]="'warn'"
+                [buttontype]="'stroked'" [name]="'Invoice Type'" [height]="'40px'">
+              </app-button>
+            </div>
+          </div>
+          <app-table [delete]="'Accounting'" [data]="usersarr" [displayedColumns]="displayedColumns"></app-table>
+        </div>
+      </mat-tab>
+
+      <mat-tab label="Expense">
+        <div class="tablediv">
+          <div class="formbutton">
+            <div id="inputdiv">
+              <input type="text" placeholder="Search">
+            </div>
+            <div class="invoiceTypeinput">
+              <app-button (click)="openDialog('invoiceType')" class="button" [width]="'100px'" [color]="'warn'"
+                [buttontype]="'stroked'" [name]="'invoiceType'">
+              </app-button>
+            </div>
+
+            <app-button (click)="openDialog('invoice')" class="button" [width]="'100px'" [color]="'warn'"
+              [buttontype]="'stroked'" [name]="'Add invoice'">
+            </app-button>
+          </div>
+            <app-table  [data]="usersarr" [displayedColumns]="displayedColumns"></app-table>
+        </div>
+      </mat-tab>
+    </mat-tab-group>
+  </div>
 </div>

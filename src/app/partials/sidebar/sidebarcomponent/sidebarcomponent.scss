@@ -1,75 +1,86 @@
-body{
-    margin: 0;
-    padding: 0;
+body {
+  margin: 0;
+  padding: 0;
 }
-#blueSide{
-    background-color: rgb(7, 7, 60);
-    width: 250px;
-    height: 100vh;
-    cursor: pointer;
 
+#blueSide {
+  background-color: #1c3a74;
+  width: 250px;
+  height: 100vh;
+  cursor: pointer;
 }
-#textPage{
-    display: flex;
-    gap: 40px;
-    color: white;
-    right: 0;
-    font-size: 30px;
-    font-family: Arial, Helvetica, sans-serif;
-    padding: 10px 10px;
-    font-weight: 600;  
+
+#textPage {
+  display: flex;
+  gap: 40px;
+  color: white;
+  right: 0;
+  font-size: 30px;
+  font-family: Arial, Helvetica, sans-serif;
+  padding: 10px 10px;
+  font-weight: 600;
 }
-#columns > div{
-   font-size: 30px;
+
+#columns>div {
+  font-size: 30px;
 }
-#columns{
-    color: white;
-    font-size: larger;
-    margin-top: 50px;
-    font-family: Arial, Helvetica, sans-serif;
+
+#columns {
+  color: white;
+  font-size: larger;
+  margin-top: 50px;
+  font-family: Arial, Helvetica, sans-serif;
 }
-.equals{
-    display: flex;
-    padding-top: 20px;
-    gap: 10px;
-   
+
+.equals {
+  display: flex;
+  padding-top: 20px;
+  gap: 10px;
 }
-#znak{
-    width: 15px;
-    height: 30px;
-    border-radius: 50%;
-    background-color: rgba(0,0,0,0.4);
-    
+
+#znak {
+  width: 15px;
+  height: 30px;
+  border-radius: 50%;
+  background-color: rgba(0, 0, 0, 0.4);
 }
-.side{
-   width: 50px;
+
+.side {
+  width: 50px;
   background-color: rgb(9, 9, 80);
   height: 100vh;
   display: flex;
   flex-direction: column;
   align-items: center;
-  
-
-}
-#sidebarMin{
-    width: 40px;
-    background-color:  rgb(9, 9, 80);
-    height: 100vh;
-
 }
 
-     #minText{
-            color: white;
-            font-size: 20px;
-            padding-left: 3px;
-            display: flex;
-            justify-content: space-between;
-            
-            
-}
-#images img{
-    padding-top: 20px;
-    
+#sidebarMin {
+  width: 40px;
+  background-color: #3A5B9E;
+  height: 100vh;
 }
 
+#minText {
+  color: white;
+  font-size: 20px;
+  padding-left: 3px;
+  display: flex;
+  justify-content: space-between;
+}
 
+#images img {
+  padding-top: 20px;
+}
+
+#out {
+  position: absolute;
+  bottom: 10px;
+  left: 100px;
+}
+
+#minout {
+  position: absolute;
+  cursor: pointer;
+  bottom: 20px;
+  left: 10px;
+}

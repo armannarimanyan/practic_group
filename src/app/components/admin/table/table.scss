@@ -1,24 +1,27 @@
-#main {
-  padding: 30px;
-  #accruals {
-    font-size: 35px;
-  }
-  #incExp {
-    display: flex;
-    gap: 40px;
-    padding-top: 40px;
-    font-size: 30px;
-    font-family: "Courier New", Courier, monospace;
-  }
+table {
+        width: 100%;
+        table-layout: fixed;
+        padding: 10px;
 
-  #search > input {
-    width: 400px;
-    border: 1px solid black;
-    padding: 10px;
-    border-radius: 10px;
-    outline: none;
-  }
-  table {
-    width: 100%;
-  }
-}
+        .custom-header {
+            background-color: rgb(54, 58, 173) !important;
+            color: white;
+            margin: 5px;
+        }
+
+        .mat-mdc-row .mat-mdc-cell {
+            border-bottom: 1px solid transparent;
+            border-top: 1px solid transparent;
+            cursor: pointer;
+        }
+
+        .mat-mdc-row:hover .mat-mdc-cell {
+            border-color: currentColor;
+        }
+
+        .sticky-header {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+    }

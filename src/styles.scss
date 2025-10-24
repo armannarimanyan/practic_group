@@ -1,5 +1,10 @@
-
-
+.mat-mdc-form-field-infix {
+  min-height: unset !important;
+  height: 45px !important;
+}
+.mat-mdc-floating-label {
+  top: 40% !important;
+}
 html, body { height: 100%; }
 body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
-@import '../public/scss/global.scss'
+@import url('../public/scss/global.scss');

@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { Sidebarcomponent } from '../../partials/sidebar/sidebarcomponent/sidebarcomponent';
-import { Accruals } from './accruals/accruals';
+
 
 @Component({
   selector: 'app-admin',

@@ -1,5 +1,58 @@
-.accrual{
+.accrual {
   width: 100%;
   height: 100vh;
   overflow-y: auto;
+  padding: 2px;
+
+  #titleofpage {
+    font-size: 25px;
+  }
+
+  .formbutton {
+    width: calc(100% - 10px);
+
+    .button {
+      margin-top: 5px;
+    }
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    .flexed {
+      display: flex;
+      gap: 10px;
+    }
+  }
+
+  .mattabs {
+    display: flex;
+    gap: 15px;
+    cursor: pointer;
+    margin-left: 10px;
+
+    ::ng-deep .mat-mdc-tab {
+      flex-grow: unset !important;
+    }
+
+    #inputdiv {
+      input {
+        border-radius: 8px;
+        border: 1px solid;
+        outline: unset;
+        padding: 5px 0 5px 8px;
+      }
+    }
+  }
+
+  #inputdiv {
+    margin: 10px 0px 0px 10px;
+  }
+
+  .invoiceTypeinput {
+    position: absolute;
+    right: 125px;
+    top: 6px;
+  }
+  
 }

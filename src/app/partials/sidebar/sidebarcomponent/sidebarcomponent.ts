@@ -1,16 +1,16 @@
-import { NgFor } from '@angular/common';
 import { Component } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { Router } from '@angular/router';
+import { authservice } from '../../../services/authservice';
 
 @Component({
   selector: 'app-sidebarcomponent',
-  imports: [NgFor, RouterLink],
+  imports: [],
   templateUrl: './sidebarcomponent.html',
-  styleUrls: ['./sidebarcomponent.scss'], 
-  standalone: true,
+  styleUrls: ['./sidebarcomponent.scss'],
+
 })
 export class Sidebarcomponent {
-  constructor(private router: Router) {}
+  constructor(private router: Router,private authservice: authservice ){ }
 
   menuitems = [
     { label: 'Dashboard', icon: '/images/dashboard.png', route: '/admin/dashboard' },
@@ -31,4 +31,9 @@ export class Sidebarcomponent {
     this.flag = !this.flag;
     this.togleout = !this.togleout;
   }
+  logout(): void {
+    this.router.navigate(['']);
+    this.authservice.removeToken()
+  }
+
 }

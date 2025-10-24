@@ -1,44 +1,44 @@
 @if (togleout) {
-  <div id="blueSide">
-    <div id="textPage">
-      Accounting
-      <img id="znak"
-           [src]="flag ? '../images/right.png' : '../images/left.png'"
-           (click)="toggle()">
+<div id="blueSide">
+  <div id="textPage">
+    Accounting
+    <img id="znak" [src]="flag ? '../images/right.png' : '../images/left.png'" (click)="toggle()" />
+  </div>
+
+  <div id="columns">
+    @for (item of menuitems; track item.label) {
+    <div class="equals">
+      <img [src]="item.icon" />
+      <div (click)="navigatetorouter(item.route)">
+        <div>{{ item.label }}</div>
+      </div>
     </div>
 
-    <div id="columns">
+    }
+    <div id="out" (click)="logout()">
+      Log out</div>
+  </div>
+</div>
+}@else {
+<div id="sidebarMin">
+  <div id="minItems">
+    <div id="minText">
+      A
+      <img id="znak" [src]="flag ? '../images/right.png' : '../images/left.png'" (click)="toggle()" />
+    </div>
+
+    <div id="images">
       @for (item of menuitems; track item.label) {
-        <div class="equals">
-          <img [src]="item.icon" >
-          <div (click)="navigatetorouter(item.route)">
-            <div>{{ item.label }}</div>
-          </div>
+      <div>
+        <div>
+          <img (click)="navigatetorouter(item.route)" [src]="item.icon" />
         </div>
+      </div>
+
       }
+
+      <img id="minout" src="../images/exit.png" (click)="logout()" />
     </div>
   </div>
-}
-
-@else {
-  <div id="sidebarMin">
-    <div id="minItems">
-      <div id="minText">
-        A
-        <img id="znak" 
-             [src]="flag ? '../images/right.png' : '../images/left.png'"
-             (click)="toggle()">
-      </div>
-
-      <div id="images">
-        @for (item of menuitems; track item.label) {
-          <div>
-            <div >
-              <img (click)="navigatetorouter(item.route)" [src]="item.icon">
-            </div>
-          </div>
-        }
-      </div>
-    </div>
-  </div>
+</div>
 }

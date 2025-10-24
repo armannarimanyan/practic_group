@@ -1,0 +1,14 @@
+.partnercomp {
+  .flexed {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px;
+    gap: 15px;
+  }
+
+  app-button {
+    color: white;
+  }
+
+}
